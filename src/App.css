@@ -47,6 +47,12 @@
   font-size: 1rem;
 }
 
+.edit-form {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
 .edit-input {
   flex: 1;
 }
