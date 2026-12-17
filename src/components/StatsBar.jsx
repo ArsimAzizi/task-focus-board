@@ -1,14 +1,32 @@
-// Every number is derived from tasks during render; none of it is stored in state
-export default function StatsBar({ tasks }) {
-  const total = tasks.length
-  const completed = tasks.filter((task) => task.isDone).length
-  const highRemaining = tasks.filter((task) => task.priority === 'High' && !task.isDone).length
+function Stat({ label, value }) {
+  return (
+    <div className="stat">
+      <span className="stat__value">{value}</span>
+      <span className="stat__label">{label}</span>
+    </div>
+  )
+}
+
+export default function StatsBar({ stats }) {
+  const { total, completed, highRemaining, percentComplete } = stats
 
   return (
-    <div className="stats">
-      <span>Total: {total}</span>
-      <span>Completed: {completed}</span>
-      <span>High priority left: {highRemaining}</span>
-    </div>
+    <section className="stats" aria-label="Task statistics">
+      <div className="stats__grid">
+        <Stat label="Total" value={total} />
+        <Stat label="Completed" value={completed} />
+        <Stat label="High priority left" value={highRemaining} />
+      </div>
+      <div
+        className="progress"
+        role="progressbar"
+        aria-label="Tasks completed"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percentComplete}
+      >
+        <div className="progress__bar" style={{ width: `${percentComplete}%` }} />
+      </div>
+    </section>
   )
 }

@@ -1,46 +1,42 @@
 import { useState } from 'react'
+import Button from './ui/Button.jsx'
+import Select from './ui/Select.jsx'
+import { CATEGORIES, DEFAULT_CATEGORY, DEFAULT_PRIORITY, PRIORITIES } from '../constants/tasks.js'
 
-const DEFAULT_TITLE = ''
-const DEFAULT_CATEGORY = 'Work'
-const DEFAULT_PRIORITY = 'Medium'
-
-// The form only owns its own field values; the task list stays in App
+// The form only owns its own field values; the task list stays in useTasks
 export default function AddTaskForm({ onAdd }) {
-  const [title, setTitle] = useState(DEFAULT_TITLE)
+  const [title, setTitle] = useState('')
   const [category, setCategory] = useState(DEFAULT_CATEGORY)
   const [priority, setPriority] = useState(DEFAULT_PRIORITY)
 
+  const canSubmit = title.trim() !== ''
+
   function handleSubmit(e) {
     e.preventDefault()
-    if (title.trim() === '') return
+    if (!canSubmit) return
 
-    onAdd({ title: title.trim(), category, priority })
+    onAdd({ title, category, priority })
 
-    setTitle(DEFAULT_TITLE)
+    setTitle('')
     setCategory(DEFAULT_CATEGORY)
     setPriority(DEFAULT_PRIORITY)
   }
 
   return (
-    <form className="add-form" onSubmit={handleSubmit}>
+    <form className="add-form panel" onSubmit={handleSubmit}>
       <input
+        className="field add-form__title"
         type="text"
-        placeholder="New task title"
+        placeholder="What needs to be done?"
         aria-label="Task title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
       />
-      <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)}>
-        <option value="Work">Work</option>
-        <option value="Study">Study</option>
-        <option value="Personal">Personal</option>
-      </select>
-      <select aria-label="Priority" value={priority} onChange={(e) => setPriority(e.target.value)}>
-        <option value="High">High</option>
-        <option value="Medium">Medium</option>
-        <option value="Low">Low</option>
-      </select>
-      <button type="submit">Add task</button>
+      <Select label="Category" options={CATEGORIES} value={category} onChange={setCategory} />
+      <Select label="Priority" options={PRIORITIES} value={priority} onChange={setPriority} />
+      <Button type="submit" variant="primary" disabled={!canSubmit}>
+        Add task
+      </Button>
     </form>
   )
 }

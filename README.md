@@ -1,16 +1,50 @@
-# React + Vite
+# Task & Focus Board
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React board for planning tasks: add, edit, complete, filter by category, search, and clear finished work.
 
-Currently, two official plugins are available:
+Built with React 19 and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting started
 
-## React Compiler
+```bash
+npm install
+npm run dev      # start the dev server
+npm run build    # production build to dist/
+npm run lint     # ESLint
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Add tasks with a category (Work, Study, Personal) and a priority (High, Medium, Low)
+- Mark tasks done, rename them inline (Enter saves, Escape cancels), or delete them
+- Filter by category and search by title, both at once
+- Live stats: total, completed, high priority remaining, and a progress bar
+- Clear all completed tasks in one click
+- Tasks are saved in the browser (localStorage) and survive a reload
+- Light and dark themes that follow the system setting
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project structure
+
+```
+src/
+├── App.jsx               # Composes the board; holds filter and search state
+├── constants/tasks.js    # Categories, priorities and defaults (single source of truth)
+├── data/initialTasks.js  # Seed tasks
+├── hooks/useTasks.js     # Task list state, every operation on it, and localStorage persistence
+├── utils/tasks.js        # Pure helpers: id creation, filtering, stats
+└── components/
+    ├── Header.jsx
+    ├── AddTaskForm.jsx
+    ├── StatsBar.jsx
+    ├── Toolbar.jsx       # Search and "Clear completed"
+    ├── FilterBar.jsx
+    ├── TaskList.jsx      # List and empty states
+    ├── TaskItem.jsx      # One task, with inline editing (memoized)
+    └── ui/               # Reusable primitives: Button, Select, PriorityBadge
+```
+
+## Design notes
+
+- **Derived, not stored.** Visible tasks and stats are computed from `tasks` during render, never kept in separate state.
+- **Stable callbacks.** `useTasks` returns `useCallback` handlers that take a task id, so the memoized `TaskItem` only re-renders when its own task changes.
+- **Theming** uses CSS custom properties in `index.css`. To add a category or priority, edit `constants/tasks.js`; a new priority also needs a `.badge--<name>` style in `App.css`.
