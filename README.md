@@ -4,6 +4,11 @@ A small React board for planning tasks: add, edit, complete, filter by category,
 
 Built with React 19 and Vite.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png" />
+  <img src="docs/screenshot-light.png" alt="Task & Focus Board showing the add-task form, stats with a progress bar, search, category filters and a list of four tasks" width="720" />
+</picture>
+
 ## Getting started
 
 ```bash
